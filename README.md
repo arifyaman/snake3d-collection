@@ -25,6 +25,13 @@ All artwork and sound are generated locally.
 Every variant was built from the identical prompt in [prompt.md](prompt.md).
 The only differences between the variants are the models that wrote them.
 
+## Build report
+
+Token usage, timing, and tool-call statistics for each build session are in [REPORT.md](REPORT.md).
+In short: opus was the fastest and cheapest build (48.5 min wall time, 2.03M total tokens),
+qwen the most verbose (65.3 min, 23.64M tokens, mostly cache reads),
+and astra the slowest (98.0 min, 3.97M tokens).
+
 ## Controls
 
 | Action | Keyboard |
