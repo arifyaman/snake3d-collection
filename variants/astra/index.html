@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0927">
+  <title>Snake 3D</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}
+  </script>
+</head>
+<body data-state="menu">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main>
+    <div id="arena"><canvas id="world" aria-label="3D Snake arena. Swipe to turn."></canvas></div>
+    <header>
+      <div class="stats">
+        <div id="scoreStat" hidden>Score<strong id="score">0000</strong></div>
+        <div class="best">
+          <svg viewBox="0 0 17 16" aria-hidden="true">
+            <path fill="#ff9c34" d="M3 0h11v2h3v5h-1v1h-1v1h-3v1h-2v3h3v3H4v-3h3v-3H5V9H2V8H1V7H0V2h3zM2 4v2h1v1h1V4zm11 0v3h1V6h1V4z" fill-rule="evenodd"/>
+            <path fill="#ffdf51" d="M3 0h11v2h-1v5h-1v1h-1v1H6V8H5V7H4V2H3zM8 9h1v4H8zm-3 4h7v2H5zM0 2h3v1H1v3H0zm14 0h3v4h-1V3h-2z"/>
+            <path fill="#fff8b2" d="M4 0h9v1H4zm1 2h2v4H5z"/>
+          </svg>
+          <div>Best<strong id="best">0000</strong></div>
+        </div>
+        <div id="speedStat" hidden>Speed<strong id="speed"></strong></div>
+      </div>
+      <div class="actions">
+        <button id="auto" role="switch" aria-checked="false" title="Toggle autoplay (tap A)">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 0h2v4h5v2h2v2h2v6h-2v2h-2v2H4v-2H2v-2H0V8h2V6h2V4h5zM4 7v8h12V7zm2 2h2v3H6zm6 0h2v3h-2z"/></svg>
+          Autoplay<span class="switch"></span>
+        </button>
+        <button id="sound" aria-label="Sound" aria-pressed="true" title="Sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><g stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="square"><path id="waves" d="M16 9q3 3 0 6m3-10q7 7 0 14"/><path id="cross" d="M16 9l6 6m0-6-6 6"/></g></svg>
+        </button>
+        <button id="pause" aria-label="Pause" title="Pause or resume (P / Esc)" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
+      </div>
+    </header>
+    <section id="menu">
+      <h1 aria-label="Snake 3D" id="title"></h1>
+      <button class="primary" id="start" aria-label="Start Game" disabled><span class="play"></span><span data-pixel="START GAME"></span></button>
+    </section>
+    <div id="badge" hidden>AUTO</div>
+    <footer>
+      <span class="desktop" title="Use arrow keys or WASD. Hold A to turn left."><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><b>/</b><kbd>WASD</kbd> Move</span>
+      <span class="desktop"><kbd>P</kbd> Pause</span>
+      <span class="desktop" title="Tap A for autoplay, hold A to turn left"><kbd>A</kbd> Tap for autoplay</span>
+      <span class="touch">Swipe to move</span>
+      <div id="rates" role="group" aria-label="Game speed">
+        <button data-rate="1" aria-pressed="true" aria-keyshortcuts="1" title="Normal speed (1)">1×</button>
+        <button data-rate="50" aria-pressed="false" aria-keyshortcuts="2" title="Autoplay at 50× speed (2)">50×</button>
+        <button data-rate="100" aria-pressed="false" aria-keyshortcuts="3" title="Autoplay at 100× speed (3)">100×</button>
+      </div>
+    </footer>
+    <section id="overlay" hidden>
+      <div class="panel">
+        <h2 id="message" aria-live="polite"></h2>
+        <p id="result"></p>
+        <button class="primary" id="again"><span class="play"></span><span id="againText"></span></button>
+        <button id="home">Main menu</button>
+      </div>
+    </section>
+    <p id="error" role="alert" hidden>Couldn't load the 3D scene. Check your connection and WebGL support, then reload.</p>
+  </main>
+  <!-- Classic local scripts also work from file://. Only CDN dependencies are modules. -->
+  <script src="js/snake.js"></script>
+  <script src="js/food.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

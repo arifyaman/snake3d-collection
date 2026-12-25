@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Neon Snake 3D - a polished browser snake game built with Three.js, with an autoplay AI.">
+  <title>Neon Snake 3D</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23070b12'/%3E%3Crect x='2' y='7' width='9' height='3' rx='1.5' fill='%2334e3a5'/%3E%3Ccircle cx='13' cy='8.5' r='2' fill='%23ff5533'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="3D snake game arena"></canvas>
+
+    <!-- ======= HUD ======= -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="hud-score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <span class="stat-value" id="hud-high">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Speed</span>
+          <span class="stat-value" id="hud-level">1</span>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <span id="auto-badge" class="badge hidden" aria-hidden="true">AUTO</span>
+        <div class="speed-control" role="group" aria-label="Autoplay speed" title="Autoplay speed ([ / ] to change)">
+          <button class="speed-btn active" data-speed="1">1x</button>
+          <button class="speed-btn" data-speed="10">10x</button>
+          <button class="speed-btn" data-speed="50">50x</button>
+          <button class="speed-btn" data-speed="100">100x</button>
+        </div>
+        <label class="switch" title="Toggle autoplay (A)">
+          <input type="checkbox" id="autoplay-toggle">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Autoplay</span>
+        </label>
+        <button id="mute-btn" class="icon-btn" title="Mute (M)" aria-label="Toggle sound">🔊</button>
+        <button id="pause-btn" class="icon-btn" title="Pause (P)" aria-label="Pause game">⏸</button>
+      </div>
+    </header>
+
+    <!-- ======= Menu overlay ======= -->
+    <div id="overlay-menu" class="overlay visible">
+      <div class="panel">
+        <h1 class="title">NEON SNAKE <span class="title-3d">3D</span></h1>
+        <p class="tagline">Eat. Grow. Survive the grid.</p>
+        <div class="instructions">
+          <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move</p>
+          <p><kbd>P</kbd> pause &nbsp;·&nbsp; <kbd>A</kbd> autoplay &nbsp;·&nbsp; <kbd>M</kbd> mute &nbsp;·&nbsp; <kbd>R</kbd> restart</p>
+          <p class="touch-hint">On touch devices: swipe or use the D-pad</p>
+        </div>
+        <button id="btn-start" class="btn btn-primary">Start Game</button>
+        <p class="hint">or press <kbd>Enter</kbd> / <kbd>Space</kbd></p>
+      </div>
+    </div>
+
+    <!-- ======= Pause overlay ======= -->
+    <div id="overlay-pause" class="overlay">
+      <div class="panel">
+        <h2 class="panel-title">Paused</h2>
+        <p class="hint">Press <kbd>P</kbd>, <kbd>Esc</kbd> or <kbd>Enter</kbd> to resume</p>
+        <button id="btn-resume" class="btn btn-primary">Resume</button>
+      </div>
+    </div>
+
+    <!-- ======= Game over overlay ======= -->
+    <div id="overlay-gameover" class="overlay">
+      <div class="panel">
+        <h2 class="panel-title" id="gameover-title">Game Over</h2>
+        <div id="new-best" class="badge badge-best hidden">NEW BEST!</div>
+        <div class="final-stats">
+          <div class="final-stat">
+            <span class="stat-label">Score</span>
+            <span class="stat-value big" id="final-score">0</span>
+          </div>
+          <div class="final-stat">
+            <span class="stat-label">Best</span>
+            <span class="stat-value big" id="final-best">0</span>
+          </div>
+        </div>
+        <button id="btn-again" class="btn btn-primary">Play Again</button>
+        <p class="hint">or press <kbd>Enter</kbd> / <kbd>Space</kbd></p>
+      </div>
+    </div>
+
+    <!-- Red vignette flash on death -->
+    <div id="flash" aria-hidden="true"></div>
+
+    <!-- ======= Touch D-pad (shown on coarse pointers) ======= -->
+    <div id="touch-controls" aria-hidden="true">
+      <button class="dpad dpad-up" data-dir="up" aria-label="Move up">▲</button>
+      <button class="dpad dpad-left" data-dir="left" aria-label="Move left">◀</button>
+      <button class="dpad dpad-right" data-dir="right" aria-label="Move right">▶</button>
+      <button class="dpad dpad-down" data-dir="down" aria-label="Move down">▼</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
